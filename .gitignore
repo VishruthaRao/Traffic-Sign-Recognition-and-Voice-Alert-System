@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+traffic_sign.db
+static/uploads/*
+!static/uploads/.gitkeep
+models/*
+!models/.gitkeep
+data/
+.DS_Store

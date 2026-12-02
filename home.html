@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero p-4 p-md-5 mb-4"><h1 class="display-6 fw-bold">Traffic Sign Board Recognition</h1>
+<p class="lead mb-0">Upload a road-sign image. The CNN model predicts its class and the browser can speak the result aloud.</p></section>
+<div class="row g-4"><div class="col-lg-7"><div class="card p-4">
+<h3>Recognize a traffic sign</h3><p class="text-secondary">Supported formats: JPG, JPEG, PNG, BMP (maximum 8 MB).</p>
+<form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+<input class="form-control mb-3" type="file" name="file" accept="image/*" required>
+<button class="btn btn-primary">Upload & Predict</button></form>
+</div></div><div class="col-lg-5"><div class="card p-4"><h4>How it works</h4><ol class="mb-0"><li>Upload an image</li><li>Resize to 30 × 30 pixels</li><li>CNN predicts one of 43 GTSRB classes</li><li>Read the result and play a voice alert</li></ol></div></div></div>
+{% endblock %}

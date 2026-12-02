@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8"><div class="card p-4 text-center">
+<h2>Prediction result</h2><img src="{{ image_url }}" alt="Uploaded traffic sign" class="img-fluid rounded mx-auto my-3" style="max-height:300px">
+<h3 class="text-primary">{{ label }}</h3><p class="text-secondary">Model confidence: {{ "%.1f"|format(confidence) }}%</p>
+<button class="btn btn-primary" onclick="speakResult()">🔊 Speak alert</button>
+<a class="btn btn-outline-secondary ms-2" href="{{ url_for('home') }}">Try another image</a>
+</div></div></div>
+<script>
+function speakResult(){ if(!('speechSynthesis' in window)){alert('Speech synthesis is not supported in this browser.');return;}
+ const msg=new SpeechSynthesisUtterance("Traffic sign detected. {{ label }}"); msg.lang='en-IN'; window.speechSynthesis.cancel(); window.speechSynthesis.speak(msg);}
+window.addEventListener('load', speakResult);
+</script>
+{% endblock %}
